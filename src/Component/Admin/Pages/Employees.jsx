@@ -1,5 +1,3 @@
-import React from 'react'
-import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -7,12 +5,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DialogFooter,
-  DialogClose,
-
-} from "@/components/ui/dialog"
-import { useState } from 'react'
-
+} from "@/components/ui/dialog";
+import { useState } from "react";
 import {
   Card,
   CardAction,
@@ -21,214 +15,451 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 
+function Employees() {
+  let [empData, setEmpData] = useState({});
+  let [error, setError] = useState({});
+  let [openModal, setOpenModal] = useState(false);
+  let [openEditModal, setOpenEditModal] = useState(false);
+  let [empFormData, setEmpFormData] = useState({});
 
-export default function Employees() {
-
-  let [empData, setEmpData]= useState({});
-  // let [error, setError] = useState({});
-
-  let handleChange=(event)=>{
-
-    let {name, value} = event.target;
-    setEmpData({ ...empData, [name]: value});
-
+  let handleChange = (e) => {
+    let { name, value } = e.target;
+    setEmpData({ ...empData, [name]: value });
   };
 
+  
 
-  console.log(empData)
+  let empErrors = {};
 
-  // let formError = {};
+  // let handleValidate = (empData) => {
+  //   if (!empData.empEmail) {
+  //     empErrors.empEmail = "Email is required.";
+  //   }
+  //   if (!empData.empID) {
+  //     empErrors.empID = "Employee ID is required.";
+  //   }
+  //   if (!empData.empName) {
+  //     empErrors.empName = "Employee Name is required.";
+  //   }
+  //   if (!empData.empPhone) {
+  //     empErrors.empPhone = "Employee Phone Number is required.";
+  //   } else if (empPhone.length != 10) {
+  //     empErrors.empPhone = "Employee Phone Number must be of 10 numbers.";
+  //   }
+  //   if (!empData.empDob) {
+  //     empErrors.empDob = "Employee Date of Birth is mandatory.";
+  //   }
+  //   if (!empData.empDesig) {
+  //     empErrors.empDesig = "Employee Designation is required.";
+  //   }
+  //   if (!empData.empSalary) {
+  //     empErrors.empSalary = "Please fill your current salary.";
+  //   }
+  //   if (!empData.empJoiningDate) {
+  //     empErrors.empJoiningDate = "Employee Joining date is required.";
+  //   }
+  //   if (!empData.empDept) {
+  //     empErrors.empDept = "Employee Department is required.";
+  //   }
+  //   setError(empErrors);
+  // };
 
-  //   let handleValidate = (empData) => {
+  console.log(empData);
 
-  //       if (!empData.empId){
-  //           formError.empName = "Employee ID is required!";
-  //       }
-  //       else if (!empData.empName){
-  //           formError.empEmail = "Employee Name is required!";
-  //       }else if (!empData.empEmail){
-  //           formError.empEmail = "Employee Email is required!";
-  //       }else if (!empData.empPhone){
-  //           formError.empPhone = "Employee Phone is required!";
-  //       }else if (!empData.empAge){
-  //           formError.empAge = "Employee Age is required!";
-  //       }else if (!empData.empGender){
-  //           formError.empGender = "Employee Gender is required!";
-  //       }else if (!empData.empAddress){
-  //           formError.empAddress = "Employee Address is required!";
-  //       }else if (!empData.empDateofbirth){
-  //           formError.empDateofbirth = "Employee DOB is required!";    
-  //       }else if (!empData.empJoin){
-  //           formError.empJoin = "Employee Joining Date is required!";     
-  //       }else if (!empData.empDepartment){
-  //           formError.empDepartment = "Employee Department is required!";
-  //       }else{
-  //         console.log("Api data", empData);
-  //       }           
+  let handleClick= () => {
+    setEmpFormData(empData);
+    setOpenModal(false);
+  }
 
-  //       };
-  //       setError(formError);
-
-  //   let handleClick = () => {
-        
-  //       handleValidate(empData);
-
-
-  //   };
-
-  //   console.log(error.empId)
-  //   console.log(error.empName)
-  //   console.log(error.empEmail)
-  //   console.log(error.empAddress)
-  //   console.log(error.empDateofbirth)
-  //   console.log(error.empAge)
-  //   console.log(error.empGender)
-  //   console.log(error.empDepartment)
-    
-
+  let handleEditClick = () =>{
+    setEmpFormData(empData);
+    setOpenEditModal(false);
+  }
 
   return (
-      <>
-        <Card>
-  <CardHeader>
-    <CardTitle>Employee</CardTitle>
-    <CardAction>
-
-      <Dialog>
-        <form>
-  <DialogTrigger className="h-10 w-50 rounded-md border-4 absolute right-8 bg-blue-500">Add Employee➕👔</DialogTrigger>
-  <DialogContent className=" h-170 scroll-smooth overflow-scroll">
-    <DialogHeader>
-      <DialogTitle>Employee Form</DialogTitle>
-      <DialogDescription>
-        <div>
-      <label className="font-bold text-black">Emp ID</label>
-      </div>
-      <div>
-      <input type="text" placeholder="Enter the Employee ID" name='empId' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empId}</p> */}
-      </div>
-        <div className="mt-5">
-      <label className="font-bold text-black">Name</label>
-      </div>
-      <div>
-      <input type="text" placeholder="Enter your Employee Name" name='empName' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-       {/* <p className="mt-2 text-sm text-red-600">{error.empName}</p> */}
-      </div>
-        <div className="mt-5">
-      <label className="font-bold text-black">Email</label>
-      </div>
-      <div>
-      <input type="text" placeholder="Enter your Employee Email" name='empEmail' className="w-full h-10 border-2 rounded-md"onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empEmail}</p> */}
-      </div>
-        <div className="mt-5">
-      <label className="font-bold text-black">Phone number</label>
-      </div>
-      <div>
-      <input type="number" placeholder="Enter your Employee Phone no." name='empPhone' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empPhone}</p> */}
-      </div>
-      <div className="mt-5">
-      <label className="font-bold text-black">Age</label>
-      </div>
-      <div>
-      <input type="number" placeholder="Enter your Employee Age" name='empAge' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empAge}</p> */}
-      </div>
-      <div className="mt-5">
-      <label className="font-bold text-black">Gender</label>
+    //Html fragment
+    <>
+      <Card>
+        <CardHeader>
+          <CardTitle>Employees</CardTitle>
+          <CardDescription>Card Description</CardDescription>
+          <CardAction>
+            <Dialog open={openModal} onOpenChange={() => setOpenModal(true)}>
+              <DialogTrigger className="border-2 border-blue-500 rounded-2xl p-2 bg-blue-300">
+                Add Employee
+              </DialogTrigger>
+            </Dialog>
+            <Dialog open={openModal}>
+              <DialogContent className="p-6 h-150 scroll-smooth overflow-auto scrollbar-gutter-auto scrollbar-thumb-sky-200 scrollbar-track-sky-100">
+                <DialogHeader>
+                  <DialogTitle className="mb-4">
+                    New to the organisation? Add yourself⭐
+                  </DialogTitle>
+                  <DialogDescription>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee ID
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter your Employee ID"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empID"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Name
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter your Name"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empName"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Email
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter your email."
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empEmail"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Phone number
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter your phone number."
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empPhone"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Date of Birth
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="date"
+                        placeholder=" Enter your DOB"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empDob"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Designation
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter Employee designation"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empDesig"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Salary
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="number"
+                        placeholder=" Enter your Salary."
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empSalary"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Joining Date.
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="date"
+                        placeholder=" Enter Employee Joining Date"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empJoiningDate"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Department
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter department"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empDept"
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div className="flex justify-end gap-3 mt-5">
+                      <button
+                        className="px-5 py-2 rounded-lg bg-red-500 text-white text-sm font-medium hover:bg-red-600 transition-colors"
+                        onClick={() => {
+                          setOpenModal(false);
+                        }}
+                      >
+                        Close
+                      </button>
+                      <button className="px-5 py-2 rounded-lg bg-green-500 text-white text-sm font-medium hover:bg-green-600 transition-colors" onClick={handleClick}>
+                        Add
+                      </button>
+                    </div>
+                  </DialogDescription>
+                </DialogHeader>
+              </DialogContent>
+            </Dialog>
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          {/* Table JSX */}
+          <p>
+            <table class="w-full border-collapse border border-gray-400 ...">
+              <thead>
+                <tr>
+                  <th class="border border-gray-300 ...">Emp ID</th>
+                  <th class="border border-gray-300 ...">Emp Name</th>
+                  <th class="border border-gray-300 ...">Emp Email</th>
+                  <th class="border border-gray-300 ...">Emp Phone-number</th>
+                  <th class="border border-gray-300 ...">Emp DOB</th>
+                  <th class="border border-gray-300 ...">Emp Designation</th>
+                  <th class="border border-gray-300 ...">Emp Salary</th>
+                  <th class="border border-gray-300 ...">Emp Joining Date</th>
+                  <th class="border border-gray-300 ...">Emp Department</th>
+                  <th class="border border-gray-300 ...">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-gray-300 ...">{empFormData.empID}</td>
+                  <td class="border border-gray-300 ...">{empFormData.empName}</td>
+                  <td class="border border-gray-300 ...">{empFormData.empEmail}</td>
+                  <td class="border border-gray-300 ...">{empFormData.empPhone}</td>
+                  <td class="border border-gray-300 ...">{empFormData.empDob}</td>
+                  <td class="border border-gray-300 ...">{empFormData.empDesig}</td>
+                  <td class="border border-gray-300 ...">
+                    {empData.empSalary}
+                  </td>
+                  <td class="border border-gray-300 ...">
+                    {empData.empJoiningDate}
+                  </td>
+                  <td class="border border-gray-300 ...">{empFormData.empDept}</td>
+                  <td class="border border-gray-300 ...">
+                    <button>
+                      <Dialog
+                        open={openEditModal}
+                        onOpenChange={() => setOpenEditModal(true)}
+                      >
+                        <DialogTrigger className="border-2 border-blue-500 rounded-2xl p-2 bg-blue-300">
+                          Edit
+                        </DialogTrigger>
+                      </Dialog>
+                    </button>
+                    <button>Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </p>
+        </CardContent>
+        <CardFooter>
+          <p>Card Footer</p>
+        </CardFooter>
+      </Card>
       
-      </div>
-      <div>
-      <input type="text" placeholder="Enter your Employee Gender" name='empGender' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empGender}</p> */}
-      </div>
-        <div className="mt-5">
-      <label className="font-bold text-black">Address</label>
-      </div>
-      <div>
-      <input type="text" placeholder="Enter your Employee Address" name='empAddress' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empAddress}</p> */}
-      </div>
-        <div className="mt-5">
-      <label className="font-bold text-black">Date of Birth</label>
-      </div>
-      <div>
-      <input type="date" placeholder="Enter your Employee DOB" name='empDateofbirth' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empDateofbirth}</p> */}
-      </div>
-        <div className="mt-5">
-      <label className="font-bold text-black">Joining Date</label>
-      </div>
-      <div>
-      <input type="date" placeholder="Enter your Employee Join Date" name='empJoin' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empJoin}</p> */}
-      </div>
-        <div className="mt-5">
-      <label className="font-bold text-black">Department</label>
-      </div>
-      <div>
-      <input type="text" placeholder="Enter your Employee Department" name='empDepartment' className="w-full h-10 border-2 rounded-md" onChange={handleChange}/>
-      {/* <p className="mt-2 text-sm text-red-600">{error.empDepartment}</p> */}
-      </div>
-      </DialogDescription>
-    </DialogHeader>
-    <DialogFooter>
-      <DialogClose asChild>
-        <div className='mr-3'>
-        <Button variant="outline">Close</Button>
-        </div>
-      </DialogClose>
-      <Button type="Submit">Submit</Button>
-    </DialogFooter>
-  </DialogContent>
-  </form>
-</Dialog>
-
-    </CardAction>
-  </CardHeader>
-  <CardContent>
-
-    <table class="w-full border-collapse border border-gray-400 ...">
-  <thead>
-    <tr>
-      <th class="border border-gray-300 ...">Emp ID</th>
-      <th class="border border-gray-300 ...">Emp Name</th>
-      <th class="border border-gray-300 ...">Emp Email</th>
-      <th class="border border-gray-300 ...">Emp Phone</th>
-      <th class="border border-gray-300 ...">Emp DOB</th>
-      <th class="border border-gray-300 ...">Emp Age</th>
-      <th class="border border-gray-300 ...">Emp Gender</th>
-      <th class="border border-gray-300 ...">Emp Department</th>
-      <th class="border border-gray-300 ...">Emp Joining Date</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="border border-gray-300 ...">{empData.empId}</td>
-      <td class="border border-gray-300 ...">{empData.empName}</td>
-      <td class="border border-gray-300 ...">{empData.empEmail}</td>
-      <td class="border border-gray-300 ...">{empData.empPhone}</td>
-      <td class="border border-gray-300 ...">{empData.empDateofbirth}</td>
-      <td class="border border-gray-300 ...">{empData.empGender}</td>
-      <td class="border border-gray-300 ...">{empData.empDepartment}</td>
-      <td class="border border-gray-300 ...">{empData.empJoin}</td>
-      <td class="border border-gray-300 ...">{empData.empAge}</td>
-    </tr>
-  </tbody>
-</table>
-   
-
-  </CardContent>
-  <CardFooter>
-    <p>Card Footer</p>
-  </CardFooter>
-</Card>
-       
-      </>
-    
-  )
+      {/* Edit Employee Record Modal */}
+      <Dialog open={openEditModal}>
+              <DialogContent className="p-6 h-150 scroll-smooth overflow-auto scrollbar-gutter-auto scrollbar-thumb-sky-200 scrollbar-track-sky-100">
+                <DialogHeader>
+                  <DialogTitle className="mb-4">
+                    Want to change details ? Do it here☕
+                  </DialogTitle>
+                  <DialogDescription>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee ID
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter your Employee ID"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empID"
+                        defaultValue={empFormData.empID}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Name
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter your Name"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empName"
+                        defaultValue={empFormData.empName}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Email
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter your email."
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empEmail"
+                        defaultValue={empFormData.empEmail}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Phone number
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter your phone number."
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empPhone"
+                        defaultValue={empFormData.empPhone}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Date of Birth
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="date"
+                        placeholder=" Enter your DOB"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empDob"
+                        defaultValue={empFormData.empDob}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Designation
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter Employee designation"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empDesig"
+                        defaultValue={empFormData.empDesig}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Salary
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="number"
+                        placeholder=" Enter your Salary."
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empSalary"
+                        defaultValue={empFormData.empSalary}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Joining Date.
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="date"
+                        placeholder=" Enter Employee Joining Date"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empJoiningDate"
+                        defaultValue={empFormData.empJoiningDate}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div>
+                      <label className="font-semibold text-black ">
+                        Employee Department
+                      </label>
+                    </div>
+                    <div className="mb-2">
+                      <input
+                        type="text"
+                        placeholder=" Enter department"
+                        className="w-full h-8 border-2 border-black rounded-md mt-2 "
+                        name="empDept"
+                        defaultValue={empFormData.empDept}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div className="flex justify-end gap-3 mt-5">
+                      <button
+                        className="px-5 py-2 rounded-lg bg-red-500 text-white text-sm font-medium hover:bg-red-600 transition-colors"
+                        onClick={() => {
+                          setOpenEditModal(false);
+                        }}
+                      >
+                        Close
+                      </button>
+                      <button className="px-5 py-2 rounded-lg bg-green-500 text-white text-sm font-medium hover:bg-green-600 transition-colors" onClick={handleEditClick}>
+                        Add
+                      </button>
+                    </div>
+                  </DialogDescription>
+                </DialogHeader>
+              </DialogContent>
+            </Dialog>
+    </>
+  );
 }
+export default Employees;
