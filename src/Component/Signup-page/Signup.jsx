@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 function Signup(){
 
     let [ signupData, setSignupData] =useState({});  //logindata- hold data, setlogindata- update data
     
     let [error, setError] = useState({}) 
+    let navigate= useNavigate();
 
     let handleChange = (e) => {
 
@@ -18,8 +21,8 @@ function Signup(){
 
     let handleValidate = (signupData) => {
 
-        if (!signupData.username){
-            formError.username = "Username is required!";
+        if (!signupData.name){
+            formError.name = "Username is required!";
         }
         else if (!signupData.email){
             formError.email = "Email is required!";
@@ -27,12 +30,19 @@ function Signup(){
         else if (!signupData.password){
             formError.password = "Password is required!";
         }
-        else if (!signupData.conpassword){
-            formError.conpassword = "Confirm Password is required!";
+        else if (!signupData.confirmPassword){
+            formError.confirmPassword = "Confirm Password is required!";
 
-        }else (
+        }else {
+          axios.post("http://localhost:5000/api/signup", signupData).then((res)=> {
+            alert(res.data)
+            console.log(res.data)
+          }).catch((err)=>{
+            console.log(err.response);
+          })
             console.log("Api data", signupData)
-        )
+            // navigate("/admin");
+}
         setError(formError);
      };
 
@@ -42,10 +52,10 @@ function Signup(){
 
     };
 
-     console.log(error.username)
+     console.log(error.name)
      console.log(error.email)
      console.log(error.password)
-     console.log(error.conpassword)
+     console.log(error.confirmPassword)
 
     return(
     <>
@@ -59,8 +69,8 @@ function Signup(){
               <div>
                 <label className="font-bold text-sm">Username</label>
               </div>
-              <input className="w-full border border-black-500 h-8 rounded-md" type="text" placeholder="Your full name" onChange={handleChange} name="username"/>
-              <p className="text-red-600">{error.username}</p>
+              <input className="w-full border border-black-500 h-8 rounded-md" type="text" placeholder="Your full name" onChange={handleChange} name="name"/>
+              <p className="text-red-600">{error.name}</p>
             </div>
             <div className="mb-4">
               <div>
@@ -80,8 +90,8 @@ function Signup(){
               <div>
                 <label className="font-bold text-sm">Confirm Password</label>
               </div>
-              <input className="w-full border border-black-500 h-8 rounded-md" type="password" placeholder="Confirm your password" onChange={handleChange} name="conpassword" />
-              <p className="text-red-600">{error.conpassword}</p>
+              <input className="w-full border border-black-500 h-8 rounded-md" type="password" placeholder="Confirm your password" onChange={handleChange} name="confirmPassword" />
+              <p className="text-red-600">{error.confirmPassword}</p>
             </div>
             <div className="btn w-full text-center mb-2">
               <button className="btn border-2 border-pink-500 bg-pink-300 p-1 rounded-xl w-80" onClick={handleClick}>Create Account✅</button>
