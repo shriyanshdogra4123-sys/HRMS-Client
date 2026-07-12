@@ -1,7 +1,51 @@
 import React from 'react'
 import { Outlet } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import axios from 'axios'
+
+let baseUrl = import.meta.env.VITE_BASE_URL;
 
 export default function Dashboard() {
+
+
+  let [empFormData, setEmpFormData] = useState([{}]);
+
+
+  useEffect(()=>{
+    axios.get(`${baseUrl}/get/employees`).then((res)=>{
+      let {success, message, data } = res.data;
+      if(success){
+        setEmpFormData(data);
+      }
+    }).catch((err)=>{
+      let {success, message } = err.response.data;
+      if (success === false ){
+        alert(message);
+      }
+    })
+  }, []);
+
+  // console.log(empFormData);
+
+  let five_days_ago = new Date();
+
+  five_days_ago.setDate(five_days_ago.getDate() - 5);
+
+  console.log(five_days_ago);
+
+
+  let recent_employee = empFormData.filter((item) => {
+    let emp_date = new Date(item.joiningdate);
+    return emp_date >= five_days_ago;
+  })
+
+  console.log(recent_employee)
+
+
+
+
+
+
   return (
     <>
     <main className="space-y-6">
@@ -24,7 +68,7 @@ export default function Dashboard() {
 
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {[
-              { title: "Total Employees", value: "248" },
+              { title: "Total Employees", value: empFormData.length },
               { title: "Pending Leave", value: "12" },
               { title: "Attendance Today", value: "220" },
               { title: "Payroll Due", value: "3" },
@@ -49,15 +93,16 @@ export default function Dashboard() {
                 Recent Hires
               </h3>
               <ul className="mt-4 space-y-3 text-sm text-slate-600">
-                <li className="rounded-2xl bg-slate-50 px-4 py-3">
-                  Riya Singh - HR Executive
-                </li>
-                <li className="rounded-2xl bg-slate-50 px-4 py-3">
-                  Akash Patel - Software Engineer
-                </li>
-                <li className="rounded-2xl bg-slate-50 px-4 py-3">
-                  Neha Sharma - Finance Analyst
-                </li>
+                {recent_employee.map((item)=>{
+                  return(
+                    <>
+                    <li className="rounded-2xl bg-slate-50 px-4 py-3">
+                    {item.employeename} - {item.designation}
+                    </li>
+                    </>
+                  )
+                })}
+              
               </ul>
             </div>
             <div className="rounded-3xl bg-white p-6 shadow-sm">

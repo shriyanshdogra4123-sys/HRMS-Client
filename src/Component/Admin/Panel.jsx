@@ -1,8 +1,35 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import axios from "axios";
+import { useDispatch } from "react-redux";
+import { setEmployeeData } from "../../Features/Employee/EmployeeSlice";
+
+let baseUrl = import.meta.env.VITE_BASE_URL;
 
 export default function Pannel() {
+
+
+  let [employeeFormData, setEmployeeFormData] = useState([]);
+  let dispatch = useDispatch();
+
+
+  useEffect(()=>{
+
+    axios.get(`${baseUrl}/get/employees`).then((res)=>{
+      let {success, message, data} = res.data;
+      setEmployeeFormData(data);
+      dispatch(setEmployeeData(data));
+    }).catch((err)=>{
+      let {success, message} = err.response.data;
+      console.log(message);
+    })
+
+  }, [])
+
+  // console.log(">>>>>>", employeeFormData)
+
   let navigate = useNavigate();
   let sideBar = [
     { label: "Dashboard", path: "/admin/dashboard" },
@@ -73,7 +100,7 @@ export default function Pannel() {
           <ul className="space-y-2 text-sm text-slate-600">
             {sideBar.map((item) => (
               <li
-                key={item}
+                key={item.path}
                 className="rounded-2xl px-4 py-3 hover:bg-slate-50 hover:text-slate-900"
                 onClick={() => {
                   navigate(`${item.path}`);

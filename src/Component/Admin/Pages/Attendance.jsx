@@ -1,6 +1,10 @@
 import React from 'react'
+import { useSelector } from 'react-redux';
 
 export default function Attendance() {
+
+  let selector = useSelector((state)=>state.employee.employeeData)
+  console.log(selector)
   return (
     <main className="space-y-6">
       <section className="rounded-3xl bg-white p-6 shadow-sm">

@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
+let baseUrl = import.meta.env.VITE_BASE_URL;
+
 function Signup(){
 
     let [ signupData, setSignupData] =useState({});  //logindata- hold data, setlogindata- update data
@@ -34,14 +36,21 @@ function Signup(){
             formError.confirmPassword = "Confirm Password is required!";
 
         }else {
-          axios.post("http://localhost:5000/api/signup", signupData).then((res)=> {
-            alert(res.data)
-            console.log(res.data)
+          axios.post(`${baseUrl}/signup`, signupData).then((res)=> {
+            let {success, message, token} = res.data;
+            if(success){
+              alert(message);
+              localStorage.setItem("auth_token", token)
+            }
           }).catch((err)=>{
-            console.log(err.response);
+             let {success, message } = err.response.data;
+            if(success === false){
+              alert(message);
+            }
+            console.log(err.response.data);
           })
             console.log("Api data", signupData)
-            // navigate("/admin");
+            navigate("/admin");
 }
         setError(formError);
      };

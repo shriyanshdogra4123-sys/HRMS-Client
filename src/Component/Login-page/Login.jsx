@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
+let baseUrl = import.meta.env.VITE_BASE_URL;
 
 
 function login(){
@@ -27,9 +30,32 @@ function login(){
         else if (!loginData.password){
             formError.password = "Password is required!";
         }else {
-            console.log("Api data", loginData);
-            navigate("/admin/dashboard");
-        }
+
+        axios.post(`${baseUrl}/login`, loginData).then((res)=>{
+            let {success, message, token, email, role} = res.data;
+
+            
+            if(role == "employee"){
+                alert(message);
+                localStorage.setItem("auth_token", token);
+                navigate("/employee/panel", {state: email});
+            }else{
+             alert(message);
+                localStorage.setItem("auth_token", token);
+                navigate("/admin")
+            }
+
+        
+        }).catch((err)=>{
+             let {success, message} = err.response.data;
+            if(success === false){
+              alert(message);
+            }
+            console.log(err.response.data);
+        })
+        console.log("Api data", loginData)
+            
+}
         setError(formError);
      };
 
