@@ -1,22 +1,85 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import axios from "axios";
+
+const baseUrl = import.meta.env.VITE_BASE_URL;
+const imageBaseUrl = `${baseUrl}/uploads/`;
 
 export default function MyProfile() {
-
-  let location = useLocation();
-  let email = location.state; 
-  console.log("My profile location", email);
+  const location = useLocation();
+  const email = location.state;
 
   const [user, setUser] = useState({
-    name: "John Doe",
-    email: "john.doe@example.com",
-    phone: "+1 234 567 890",
-    department: "Engineering",
-    role: "Software Engineer",
-    address: "123 Main Street, New York, USA",
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+    name: "",
+    email: "",
+    phone: "",
+    department: "",
+    role: "",
+    address: "",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
   });
+
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!email) return;
+    axios
+      .get(`${baseUrl}/get/employees`)
+      .then((res) => {
+        const employees = res.data.data;
+        const employee = employees.find((emp) => emp.employeeemail === email);
+        if (employee) {
+          setUser({
+            name: employee.employeename || "",
+            email: employee.employeeemail || "",
+            phone: employee.phonenumber || "",
+            department: employee.department || "",
+            role: employee.designation || "",
+            address: employee.address || "",
+            avatar: employee.empImage
+              ? `${imageBaseUrl}${employee.empImage}`
+              : "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+          });
+        }
+      })
+      .catch((err) => console.error(err));
+  }, [email]);
+
+  const handleFileChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setLoading(true);
+    const formData = new FormData();
+    formData.append("empImage", file);
+    formData.append("employeeemail", email);
+
+    try {
+      const response = await axios.put(`${baseUrl}/update/byemail`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      if (response.data.success) {
+        const refreshRes = await axios.get(`${baseUrl}/get/employees`);
+        const employees = refreshRes.data.data;
+        const employee = employees.find((emp) => emp.employeeemail === email);
+        if (employee && employee.empImage) {
+          setUser((prev) => ({
+            ...prev,
+            avatar: `${imageBaseUrl}${employee.empImage}`,
+          }));
+        }
+        alert("Profile picture updated successfully!");
+      } else {
+        alert("Failed to update profile picture.");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong.");
+    } finally {
+      setLoading(false);
+      e.target.value = "";
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">
@@ -33,13 +96,13 @@ export default function MyProfile() {
               alt={user.name}
               className="w-32 h-32 rounded-full object-cover border-4 border-indigo-100"
             />
-            <label className="mt-4 cursor-pointer rounded-md border border-indigo-200 px-3 py-2 text-sm text-indigo-600 hover:bg-indigo-50">
-              Update profile picture
+            <label className="mt-4 cursor-pointer rounded-md border border-indigo-200 px-3 py-2 text-sm text-indigo-600 hover:bg-indigo-50 transition-colors">
+              {loading ? "Uploading..." : "Update profile picture"}
               <input
                 type="file"
                 accept="image/*"
                 className="hidden"
-                name="empImage"
+                onChange={handleFileChange}
               />
             </label>
             <h2 className="mt-4 text-xl font-semibold text-gray-800">
